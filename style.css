@@ -1,0 +1,170 @@
+
+
+body {
+    background-image: url('background2.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+.main-wrapper {
+    display: flex;
+    justify-content: space-around;
+    gap: 25px;
+    padding: 35px;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+.box {
+    background-color: rgba(104, 81, 206, 0.92);
+    border-radius: 20px;
+    padding: 25px;
+    width: 30%;
+    border: 3px solid #118ab2;
+    box-shadow: 8px 8px 0px #23ac8e;
+    
+}
+
+.box2 {
+    background-color: rgba(59, 163, 137, 0.92);
+    border-radius: 20px;
+    padding: 25px;
+    width: 30%;
+    border: 25px solid transparent;
+    border-image: url("vecteezy_minimalist-decorative-frame.jpg") 30 round;
+    
+
+    
+    
+}
+
+
+.box2 h2 {
+    color: #2b17a0;
+    border-bottom: 3px dashed #73198a;
+    padding-bottom: 10px;
+    margin-top: 0;
+    
+}
+
+
+.box h2 {
+    color: #2b17a0;
+    border-bottom: 3px dotted #19553c;
+    padding-bottom: 10px;
+    margin-top: 0;
+    
+}
+
+ul {
+    list-style-type: circle;
+    padding-right: 25px;
+}
+
+li {
+    margin-bottom: 14px;
+}
+
+a {
+    color: #243835;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    font-size: 20px;
+}
+
+.top-header {
+    background-color: rgb(79, 160, 146);
+    padding: 14px 20px;
+    text-align: center;
+    color: rgb(41, 48, 150);
+}
+
+
+
+h2 {
+    color: #c9b1e0;
+    font-family: Segoe UI Semibold, Courier;
+    font-style: normal;
+    font-variant: small-caps;
+    font-size: 30px;
+    text-align: right;
+    text-shadow: 2px 2px;
+}
+
+
+
+div .inspiration-img{
+  border-style: solid; 
+  border-top-style: dotted;
+  padding: 12px;
+  box-shadow: 5px 10px; 
+  width: 80%;
+  border-radius: 12px;
+  margin-top: 15px;
+  background-color: rgb(134, 31, 165);
+}
+
+.image-container {
+  width: 160px;
+  
+  display: block;
+  margin: auto;
+  
+}
+
+.image-container2 {
+  width: 240px;
+  margin-left: auto;
+  display: block;
+  
+ 
+} 
+
+ .inspiration-img2 {
+   
+    margin-top: 20px;
+    border: 20px solid transparent; 
+    border-image-source: url("groovy.png");  
+    border-image-slice: 60;
+    border-image-repeat: round; 
+    background-color: #2327f7;
+    
+   
+ }
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #5a3cac;  
+  min-width: 60px;
+  font-family:Cooper Black, Courier;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.desc {
+  padding: 10px;
+  text-align: center;
+}
+
+a:hover {
+    background-color: #281cd6;
+    color: #f44336;
+    
+    
+}
+
+
+
