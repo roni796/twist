@@ -1,0 +1,205 @@
+body {
+  background-image: url("IMG_3284.jpeg");
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: contain;
+  background-color: #beb6b6;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  
+}
+
+
+.tear-sprite {
+  position: fixed;
+  bottom: 130px;
+  right: 75px;
+  width: 100px;  
+  height: 100px; 
+  background-image: url("sprite-sheet.png");
+  background-repeat: no-repeat;
+  background-size: 720px 100px;
+  opacity: 0; 
+  mix-blend-mode: multiply;    
+  animation: tearAnimation 2s steps(8) 38s 2 ;
+  
+}
+
+@keyframes tearAnimation {
+  0% { opacity: 1; background-position: 0 0;transform: translateY(0); }
+  100% { opacity: 1; background-position: -720px 0;transform: translateY(120px); }
+}
+
+
+.poem {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding-left: 38%;
+  cursor: url("p4-brokenheart-hh0225-gi1094479788.jpg"), auto;
+}
+
+.poemline1,
+.poemline2,
+.poemline3,
+.poemline4,
+.poemline5,
+.poemline6 {
+position: relative;
+left: -150px; opacity: 0;
+}
+
+
+
+.poet {
+  position: fixed;
+  font-family: 'Bellefair', serif;
+  bottom: 5px;
+  right: 760px;
+  font-size: 1.4rem;
+  line-height: 2.1;
+  
+}
+
+.poemline1 {
+  font-family: 'David Libre', serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  animation: riseIn 5s ease-in-out 2s forwards;
+}
+
+.red-word {
+  color: #9b1010;
+}
+
+
+.poemline2 {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  animation: slideFromSide 5s ease-in-out 9s forwards;
+}
+
+.poemline3 {
+  font-family: 'Heebo', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  animation: focusBlur 5s ease-in-out 15s forwards;
+}
+
+.poemline4 {
+  font-family: 'Rubik Glitch', sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  animation: kidnapImpact 5s ease-in-out 22s forwards;
+}
+
+.poemline5 {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 900;
+  font-size: 3.2rem;
+  color: #1a1a1a;
+  animation: Spotlight 5s ease-in-out 29s forwards;
+}
+
+.poemline6 {
+  font-family: 'Suez One', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  animation: heavyFade 8s ease-in-out 40s forwards;
+}
+
+
+
+
+
+@keyframes riseIn {
+0% {opacity: 0; left: -150px; transform: translateY(30px) ; filter: blur(4px);}
+100% {opacity: 1; left: 0;transform: translateY(0); filter: blur(0);}
+}
+
+
+@keyframes slideFromSide {
+0% {opacity: 0;  left: 250px;}
+100% {opacity: 1;  left: 20px;}
+}
+
+
+
+@keyframes focusBlur {
+0% {opacity: 0; left: -150px; transform: scale(1.35) rotate(-2deg);}
+100% {opacity: 1; left: 150px; transform: scale(1) rotate(0deg);}
+  
+}
+
+
+@keyframes kidnapImpact {
+0% {opacity: 0; left: -150px; letter-spacing: 8px ; filter: blur(8px); color: rgb(0, 0, 0);}
+50% {opacity: 1; left: 0; color: rgb(255, 255, 255);}
+100% {opacity: 1; left: 0;letter-spacing: 3px ; filter: blur(0);}
+  
+}
+
+@keyframes Spotlight {
+0% {opacity: 0; left: -150px;letter-spacing: -4px; transform: scale(0.85); color: rgb(0, 0, 0); }
+50% {opacity: 1; left: 0; letter-spacing: 3px; color: rgb(255, 0, 0);}
+75% {opacity: 1; left: 0;letter-spacing: 8px; color: black ;}
+100% {opacity: 1; left: -150px; color: red; letter-spacing: 10px; transform: scale(1);}
+  
+}
+
+
+@keyframes heavyFade {
+0% {opacity: 0; left: -150px; transform: translateY(-10px) ; filter: blur(0);}
+25% {opacity: 1; left: -150px; transform: translateY(-15px) ; filter: blur(0);}
+50% {opacity: 1; left: -150px; transform: translateY(-15px) ; filter: blur(0);}
+75% {opacity: 1; left: -150px; transform: translateY(-20px) ; filter: blur(75px); }
+100% {opacity: 1; left: 150px;transform: translateY(30px); filter: blur(100px);}
+  
+}
+
+
+.audio-btn {
+  position: fixed;
+  top: 10%;
+  left: 92%;
+  translate: -50% -50%;
+  z-index: 30;
+  width: auto;
+  min-height: 44px;
+  padding: 10px 32px;
+  border-radius: 999px;
+  border: 3px solid rgba(26, 26, 26, 0.35);
+  background: rgba(190, 182, 182, 0.92);
+  color: #1a1a1a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.25s ease, scale 0.2s ease, background-color 0.2s ease;
+}
+
+.audio-btn:hover {
+  background: rgb(55, 139, 235);
+  transform: scale(1.03); 
+  transform: translateY(4px);
+}
+
+
+body:not(.is-playing) * {
+  animation-play-state: paused;
+}
+
+body.is-playing .audio-btn {
+  opacity: 0.72;
+}
