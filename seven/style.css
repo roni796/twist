@@ -1,0 +1,1021 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Cinzel:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Cinzel:wght@700&display=swap');
+
+/* =========================
+   עיצוב כללי
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    direction: rtl;
+    min-height: 100vh;
+    font-family: "Assistant", Arial, sans-serif;
+    color: #ded9d0;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.94)),
+        radial-gradient(circle at center, #393333, #101010 75%);
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+/* שכבת גשם עדינה */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        110deg,
+        transparent 0px,
+        transparent 18px,
+        rgba(180, 190, 200, 0.06) 19px,
+        transparent 21px
+    );
+    animation: rain 0.7s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rain {
+    from { background-position: 0 0; }
+    to   { background-position: -30px 100px; }
+}
+
+/* =========================
+   דף הפתיחה (index.html)
+========================= */
+
+body.opening-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    background:
+        linear-gradient(rgba(10, 9, 10, 0.48), rgba(10, 9, 10, 0.78)),
+        radial-gradient(circle at 50% 20%, rgba(123, 23, 23, 0.22), transparent 55%),
+        url("images/opening-bg.jpeg") center / cover no-repeat fixed;
+}
+
+.noir-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.92);
+    z-index: 0;
+}
+
+#game-container {
+    position: relative;
+    z-index: 1;
+    width: min(900px, 100%);
+    margin: 0 auto;
+    min-height: 85vh;
+    padding: 35px;
+    background: rgba(16, 16, 16, 0.88);
+    border: 1px solid #493b3b;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.8);
+    animation: appear 1s ease;
+}
+
+#game-container.case-file-container {
+    width: min(760px, 100%);
+    min-height: auto;
+    border-color: rgba(123, 23, 23, 0.55);
+    background: rgba(14, 13, 14, 0.88);
+    backdrop-filter: blur(5px);
+}
+
+/* מצב פתוח ושקוף מעל הסמטה הגשומה */
+body.opening-page #game-container.case-file-container.open-scene {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    max-width: 820px;
+    padding: 24px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.case-badge {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #D8B69B;
+    margin-bottom: 12px;
+}
+
+.open-scene .case-badge,
+.open-scene .subtitle {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+    border-bottom: 1px solid #5c2424;
+    padding-bottom: 22px;
+}
+
+.open-scene .opening-header {
+    border-bottom-color: rgba(216, 182, 155, 0.25);
+}
+
+header h1,
+.glitch-title {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(44px, 8vw, 84px);
+    letter-spacing: 8px;
+    color: #b82929;
+    text-shadow: 0 0 22px rgba(184, 41, 41, 0.65);
+    margin-bottom: 8px;
+    animation: flicker 4s infinite;
+}
+
+.open-scene .glitch-title {
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.95), 0 0 24px rgba(184, 41, 41, 0.75);
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; }
+    20%, 62% { opacity: 0.55; }
+}
+
+header p,
+.subtitle {
+    color: #cfc6ba;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* טקסט פתיחה מרחף ללא ריבוע אטום */
+.dossier-open-text {
+    position: relative;
+    max-width: 660px;
+    margin: 24px auto 34px;
+    padding: 12px 24px 12px 0;
+    border-right: 3px solid rgba(184, 41, 41, 0.85);
+    background: transparent;
+}
+
+.dossier-open-text p {
+    color: #f0e9df;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98), 0 0 4px rgba(0, 0, 0, 0.9);
+    min-height: 1.9em;
+}
+
+.dossier-open-text .highlight-line {
+    color: #ff9b9b;
+    font-weight: 600;
+}
+
+.dossier-open-text .whisper-line {
+    font-style: italic;
+    color: #d8cfc4;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    padding-top: 12px;
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+.classified-stamp {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    padding: 4px 12px;
+    border: 2px solid rgba(184, 41, 41, 0.75);
+    color: rgba(184, 41, 41, 0.88);
+    font-weight: bold;
+    font-size: 14px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+h2 { color: #b82929; margin-bottom: 16px; font-size: 25px; }
+p { line-height: 1.9; margin-bottom: 14px; color: #c9c2b9; font-size: 17px; }
+
+#archive-intro,
+#final-revelation {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 24px;
+    background: rgba(35, 35, 35, 0.65);
+    border-right: 3px solid #7b1717;
+}
+
+/* =========================
+   כפתורים, ניווט והגדרות
+========================= */
+
+.opening-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+button,
+nav a {
+    display: inline-block;
+    background: #2B2623;
+    color: #ded9d0;
+    border: 1px solid #7B1717;
+    padding: 13px 22px;
+    margin: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.open-scene .cta-start,
+.open-scene .btn-secondary {
+    background: rgba(20, 16, 16, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.cta-start {
+    background: linear-gradient(135deg, #7B1717, #a52424);
+    color: #fff;
+    border-color: #d14545;
+    padding: 15px 34px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.open-scene .cta-start {
+    background: linear-gradient(135deg, rgba(123, 23, 23, 0.92), rgba(165, 36, 36, 0.92));
+}
+
+button:hover,
+nav a:hover {
+    background: #991f1f;
+    color: #fff;
+    box-shadow: 0 0 24px rgba(224, 50, 50, 0.6);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: rgba(30, 27, 27, 0.85);
+    border-color: #594b48;
+    padding: 15px 26px;
+}
+
+nav {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #493b3b;
+}
+
+.settings-panel {
+    max-width: 340px;
+    margin: 20px auto 0;
+    padding: 16px 20px;
+    background: rgba(20, 18, 18, 0.92);
+    border: 1px solid rgba(123, 23, 23, 0.5);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.toggle-row input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    accent-color: #a52a2a;
+}
+
+/* =========================
+   ארכיון
+========================= */
+
+#archive-scene {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.8)),
+        repeating-linear-gradient(90deg, #29231f 0px, #29231f 80px, #171412 82px, #171412 85px);
+    border: 2px solid #5b1717;
+    margin: 25px 0;
+}
+
+.archive-background-label {
+    color: #a7a09a;
+    text-align: center;
+    padding: 15px;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.archive-table {
+    position: absolute;
+    width: 70%;
+    height: 270px;
+    left: 15%;
+    top: 100px;
+    background: #38251c;
+    border: 8px solid #21140f;
+    box-shadow: 0 12px 25px #000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 12px;
+    padding: 15px;
+}
+
+.archive-table h2 { width: 100%; text-align: center; color: #d0bba5; margin: 0; }
+
+.archive-item {
+    width: 95px;
+    height: 85px;
+    background: #171513;
+    color: #eee;
+    border: 1px solid #795d49;
+    cursor: pointer;
+    font-size: 27px;
+    transition: 0.2s;
+}
+
+.archive-item span { display: block; font-size: 12px; margin-top: 5px; }
+.archive-item.collected { opacity: 0.35; cursor: default; filter: grayscale(1); }
+
+.archive-character {
+    position: absolute;
+    left: 5%;
+    top: 75%;
+    font-size: 42px;
+    z-index: 5;
+    user-select: none;
+}
+
+.movement-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    color: #c7b8a8;
+    font-size: 12px;
+}
+
+#inventory,
+#archive-puzzle,
+#final-puzzle,
+#final-choice,
+#ending-message {
+    margin: 25px 0;
+    padding: 22px;
+    background: rgba(24, 22, 22, 0.85);
+    border: 1px solid #642020;
+}
+
+input {
+    display: block;
+    width: min(300px, 100%);
+    margin: 15px 0;
+    padding: 12px;
+    background: #111;
+    color: #fff;
+    border: 1px solid #7b1717;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+#archive-feedback,
+#final-feedback { color: #c75a5a; font-weight: bold; }
+
+/* =========================
+   זירת רצח מסך מלא
+========================= */
+
+body.scene-fullscreen {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    background: #0b0b0c;
+}
+
+body.scene-fullscreen::before { display: none; }
+
+body.scene-fullscreen #crime-background {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35)),
+        url("images/crime-scene.jpeg") center / cover no-repeat;
+}
+
+.scene-hud-top {
+    position: fixed;
+    top: 14px;
+    right: 20px;
+    left: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+    pointer-events: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.scene-hud-top h1 { font-size: 32px; margin: 0; }
+.scene-nav { margin: 0; padding: 0; border: none; pointer-events: auto; }
+.scene-nav a { padding: 8px 14px; font-size: 14px; background: rgba(15, 15, 15, 0.78); }
+
+#crime-background .evidence {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 78px;
+    height: 78px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid transparent;
+    color: transparent;
+    z-index: 4;
+    transition: 0.25s ease;
+}
+
+#crime-background .evidence span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(15, 15, 15, 0.88);
+    color: #f3ece2;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#crime-background .evidence:hover,
+#crime-background .evidence.nearby {
+    border-color: rgba(255, 70, 70, 0.85);
+    background: rgba(180, 20, 20, 0.16);
+    box-shadow: 0 0 18px rgba(224, 0, 0, 0.75), inset 0 0 14px rgba(255, 90, 90, 0.35);
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+#crime-background .evidence:hover span,
+#crime-background .evidence.nearby span { opacity: 1; }
+
+#crime-background .evidence.active-glow {
+    animation: evidencePulse 0.7s ease-out;
+}
+
+#crime-background .evidence.collected {
+    border-color: rgba(212, 168, 83, 0.75);
+    box-shadow: 0 0 12px rgba(212, 168, 83, 0.45);
+}
+
+@keyframes evidencePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 60, 60, 0.95), inset 0 0 24px rgba(255, 120, 120, 0.7);
+        transform: translate(-50%, -50%) scale(1.22);
+    }
+    100% {
+        box-shadow: 0 0 28px 10px rgba(224, 0, 0, 0);
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* דמות הבלש היחידה בספרייט־שיט */
+#crime-background #detective {
+    position: absolute;
+    left: 10%;
+    top: 80%;
+    --flip: 1;
+    transform: translate(-50%, -50%) scaleX(var(--flip));
+    z-index: 10;
+    pointer-events: none;
+    transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s ease;
+}
+
+#crime-background #detective.facing-left { --flip: -1; }
+
+.detective-sprite {
+    width: 96px;
+    height: 108px;
+    background-image: url("images/detective-sprite.png");
+    background-size: 400% 200%;
+    background-position: 0% 0%;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.85));
+}
+
+#crime-background #detective.walking .detective-sprite {
+    animation: detectiveWalkRow1 0.55s steps(4, end) infinite;
+}
+
+@keyframes detectiveWalkRow1 {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 133.333% 0%; }
+}
+
+body.scene-fullscreen #evidence-message {
+    position: fixed;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(680px, 90vw);
+    z-index: 15;
+    background: rgba(12, 12, 14, 0.85);
+    border: 1px solid #7b1717;
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: center;
+}
+
+/* מגירת תיק ראיות נפתחת */
+#inventory-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#inventory-drawer.drawer-closed #inventory {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+#inventory-drawer.drawer-open #inventory {
+    max-height: 180px;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+#drawer-toggle {
+    background: rgba(20, 16, 16, 0.92);
+    color: #f0e8dc;
+    border: 1px solid #7b1717;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 8px 24px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#drawer-toggle .drawer-arrow { transition: transform 0.3s ease; font-size: 12px; color: #e05a5a; }
+#inventory-drawer.drawer-open #drawer-toggle .drawer-arrow { transform: rotate(180deg); }
+
+#inventory-drawer #inventory {
+    width: 100%;
+    margin: 0;
+    padding: 16px 24px;
+    background: rgba(14, 13, 14, 0.95);
+    border: none;
+    border-top: 1px solid #7b1717;
+    transition: max-height 0.35s ease, padding 0.35s ease, opacity 0.25s ease;
+}
+
+#inventory-drawer #inventory-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    min-height: 36px;
+}
+
+@media (max-width: 600px) {
+    #game-container { padding: 20px; }
+    .opening-actions a, .opening-actions button { width: 100%; }
+}
+
+/* ==========================================
+   דף פתיחה נקי — קריאות גבוהה בלי ריבוע
+========================================== */
+
+body.opening-page {
+    background:
+        /* הכהיה רכה במרכז בלבד, שקופה לגמרי בקצוות — לא רואים ריבוע */
+        radial-gradient(ellipse at 50% 52%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.42) 45%, rgba(0, 0, 0, 0.12) 100%),
+        url("images/opening-bg.jpeg") center / cover no-repeat fixed !important;
+}
+
+body.opening-page .noir-vignette,
+body.opening-page::before {
+    display: none !important;
+}
+
+body.opening-page #game-container,
+body.opening-page #game-container.case-file-container,
+body.opening-page #game-container.open-scene {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    max-width: 780px;
+    padding: 20px;
+}
+
+.open-scene .opening-header,
+.open-scene .dossier-open-text,
+.open-scene .dossier-open-text .whisper-line,
+.open-scene .opening-actions {
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding-right: 0 !important;
+}
+
+.open-scene .dossier-open-text {
+    max-width: 680px;
+    margin: 18px auto 28px;
+    text-align: center;
+}
+
+/* כותרת "מכתב שהגיע הבוקר" וחותמת — בהירות יותר כדי לבלוט */
+.open-scene .dossier-open-text h2 {
+    color: #ff6b6b !important;
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 1),
+        0 0 14px rgba(0, 0, 0, 0.95),
+        0 0 26px rgba(0, 0, 0, 0.9);
+}
+
+.open-scene .classified-stamp {
+    position: static;
+    display: inline-block;
+    margin-bottom: 12px;
+    transform: rotate(-6deg);
+    color: #ff7a7a;
+    border-color: rgba(255, 100, 100, 0.9);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.65);
+}
+
+/* טקסט קריא מאוד עם צללית רב-שכבתית */
+.open-scene .glitch-title {
+    color: #e03535;
+    text-shadow:
+        0 3px 6px rgba(0, 0, 0, 1),
+        0 0 20px rgba(0, 0, 0, 0.95),
+        0 0 34px rgba(184, 41, 41, 0.7);
+}
+
+.open-scene .case-badge,
+.open-scene .subtitle,
+.open-scene .dossier-open-text p {
+    color: #f7f2ea !important;
+    font-weight: 600;
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 1),
+        0 2px 10px rgba(0, 0, 0, 1),
+        0 0 22px rgba(0, 0, 0, 0.95);
+}
+
+.open-scene .dossier-open-text .highlight-line {
+    color: #ffb3b3 !important;
+}
+
+/* כפתורים נקיים ובולטים */
+.open-scene .cta-start,
+.open-scene .btn-secondary {
+    background: rgba(0, 0, 0, 0.42) !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65) !important;
+    border-radius: 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 1);
+}
+
+.open-scene .cta-start {
+    border: 2px solid #e03535 !important;
+    color: #fff !important;
+}
+
+.open-scene .btn-secondary {
+    border: 1px solid rgba(240, 224, 204, 0.8) !important;
+    color: #f7f2ea !important;
+}
+
+.open-scene .cta-start:hover,
+.open-scene .btn-secondary:hover {
+    background: rgba(155, 28, 28, 0.65) !important;
+    transform: none;
+}
+
+.open-scene .settings-panel {
+    background: rgba(0, 0, 0, 0.55) !important;
+    backdrop-filter: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: none !important;
+}
+
+.envelope-trigger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px 12px;
+    margin: 18px auto 6px;
+    animation: envelopeReveal 0.55s ease;
+}
+
+.envelope-trigger:hover {
+    transform: translateY(-3px);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.envelope-svg {
+    width: 105px;
+    height: auto;
+}
+
+
+.envelope-flap {
+    transform-origin: 90px 26px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-trigger.is-open .envelope-flap {
+    transform: rotateX(180deg);
+    opacity: 0.45;
+}
+
+.envelope-hint {
+    font-size: 13px;
+    color: #ffb3b3;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 1);
+}
+
+.killer-note {
+    margin-top: 14px;
+    padding: 16px 20px;
+    border-right: 3px solid #e03535;
+    background: rgba(12, 8, 8, 0.68);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+    animation: envelopeReveal 0.4s ease;
+}
+
+.note-tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #ff7a7a;
+    margin-bottom: 8px;
+}
+
+.killer-note {
+    max-width: 500px;
+    margin: 10px auto 0;
+    padding: 12px 16px;
+    border-right: 2px solid #e03535;
+    background: rgba(12, 8, 8, 0.72);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    animation: envelopeReveal 0.4s ease;
+}
+
+.killer-note .note-tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.killer-note .killer-line,
+.open-scene .killer-note .killer-line {
+    font-family: "Amatic SC", "Segoe Print", "Comic Sans MS", cursive !important;
+    font-size: clamp(20px, 2.2vw, 25px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.4px;
+    color: #f6d5d5 !important;
+    margin-bottom: 4px;
+    min-height: 1.2em;
+    transform: rotate(-0.6deg);
+}
+
+.killer-note .killer-line:last-child {
+    margin-bottom: 0;
+    font-size: clamp(18px, 1.9vw, 22px) !important;
+    color: #e6a8a8 !important;
+    transform: rotate(0.5deg);
+}
+
+
+/* פתיחה מחודשת */
+[hidden] { display: none !important; }
+body.opening-page #settings-button { position: fixed; top: 14px; left: 14px; z-index: 5; }
+body.opening-page #settings { position: fixed; top: 76px; left: 20px; z-index: 6; margin: 0; }
+#opening-screen { position: relative; }
+#start-investigation { position: absolute; right: -145px; top: 54%; margin: 0; }
+#start-investigation:disabled { opacity: .38; cursor: not-allowed; transform: none; box-shadow: none; }
+#letter-dialog { position: fixed; inset: 0; margin: auto; border: none; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; color: inherit; }
+dialog::backdrop { background: rgba(0,0,0,.76); backdrop-filter: blur(4px); }
+.paper-letter { width: min(520px, 90vw); padding: 38px 32px 24px; background: radial-gradient(ellipse at center,#f4e6c8 35%,#c4a477 100%); color: #39291f; border: 1px solid #a78a60; box-shadow: inset 0 0 35px #98744d88, 0 12px 50px #000; }
+.paper-stamp { display: inline-block; border: 2px solid #8d2727; color: #8d2727; padding: 4px 12px; transform: rotate(-7deg); margin-bottom: 24px; }
+.paper-letter .killer-line { font-family: 'Amatic SC', cursive; font-size: 32px; font-weight: 700; color: #39291f; min-height: 1.5em; text-shadow: none; }
+#close-letter { display: block; margin: 22px auto 0; background: #58372a; }
+@media(max-width:1100px) { #start-investigation { position: static; display: block; margin: 12px auto; } }
+
+
+/* מעטפה וכפתור באותה שורה */
+.opening-letter-actions { display:flex; direction:ltr; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:12px; }
+.opening-letter-actions #classified-envelope { margin:0; direction:rtl; }
+.opening-letter-actions #start-investigation { position:static; margin:0; direction:rtl; }
+body.opening-page #opening-screen .opening-header { margin-bottom:20px; padding-bottom:8px; }
+body.opening-page #opening-screen .dossier-open-text { margin:10px auto; padding-top:0; padding-bottom:0; }
+/* ספרייט של משרד החקירות: שלוש עמודות ושתי שורות */
+body.opening-page.dialogue-active { background:#0b0908 !important; padding:0; }
+body.opening-page.dialogue-active #game-container { width:100%; max-width:none; padding:0; }
+#dialogue-screen { min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; animation:appear .5s ease; }
+.dialogue-top,.dialogue-controls { width:min(96vw, 1100px); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.dialogue-top button,.dialogue-controls button { margin:4px 0; padding:8px 16px; }
+.dialogue-stage { position:relative; width:min(96vw, calc((100dvh - 112px) * 1.34022989)); aspect-ratio:583/435; background-image:url('images/investigation-sprite.png.png'); background-size:300% 200%; background-repeat:no-repeat; cursor:pointer; border:1px solid #59483a; box-shadow:0 0 35px #000; }
+.office-bubble { position:absolute; top:3%; width:43%; background:#f1e4cd; color:#292019; border:2px solid #332820; border-radius:16px; padding:8px 12px; text-align:center; font-size:clamp(12px, 1.7vw, 22px); line-height:1.3; box-shadow:0 4px 12px #0008; }
+.office-bubble strong { display:block; color:#852727; font-size:.8em; margin-bottom:3px; }
+.office-bubble::after { content:''; position:absolute; top:100%; border-left:10px solid transparent; border-right:10px solid transparent; border-top:15px solid #f1e4cd; }
+.dialogue-stage[data-speaker="somerset"] .office-bubble { left:3%; }
+.dialogue-stage[data-speaker="somerset"] .office-bubble::after { left:35%; }
+.dialogue-stage[data-speaker="mills"] .office-bubble { right:3%; }
+.dialogue-stage[data-speaker="mills"] .office-bubble::after { right:28%; }
+#dialogue-counter { color:#c5b7a5; }
+@media(max-width:600px) { .opening-letter-actions { gap:10px; } .dialogue-top { font-size:12px; } .office-bubble { width:48%; padding:5px; font-size:12px; } }
+
+/* Full-window dialogue */
+body.dialogue-active {overflow:hidden;}
+body.opening-page.dialogue-active #game-container {position:fixed;inset:0;width:100%;max-width:none;min-height:0;padding:0!important;}
+#dialogue-screen {position:fixed;inset:0;min-height:0;display:block;overflow:hidden;}
+#investigation-stage {position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;margin:0;background-size:300% 200%;}
+.dialogue-top,.dialogue-controls {position:absolute;left:0;right:0;width:100%;z-index:2;padding:6px 2vw;background:rgba(10,8,7,.85);}
+.dialogue-top {top:0;}.dialogue-controls {bottom:0;direction:ltr;display:grid;grid-template-columns:1fr auto 1fr;}
+#dialogue-next {justify-self:start;direction:rtl;}#dialogue-prev {justify-self:end;direction:rtl;}#dialogue-prev:disabled {opacity:.35;cursor:default;}
+.office-bubble {width:min(29%,390px);font-size:clamp(13px,1.6vw,22px);padding:10px 14px;top:12%;}
+.dialogue-stage[data-speaker="somerset"] .office-bubble {left:12%;}.dialogue-stage[data-speaker="mills"] .office-bubble {right:12%;}
+.dialogue-stage[data-placement="bottom"] .office-bubble {top:auto;bottom:14%;}
+.dialogue-stage[data-placement="bottom"] .office-bubble::after {top:auto;bottom:100%;border-top:0;border-bottom:15px solid #f1e4cd;}
+#dialogue-screen #settings {z-index:5;background:#211a17!important;}
+#settings input[type=range] {width:100%;accent-color:#b82929;}
+#dialogue-screen.leaving {opacity:0;transition:opacity .45s;pointer-events:none;}
+@media(max-width:600px){.office-bubble{width:42%;font-size:12px}.dialogue-top button,.dialogue-controls button{font-size:12px;padding:6px}.dialogue-top{gap:4px}.dialogue-stage[data-speaker="somerset"] .office-bubble{left:4%}.dialogue-stage[data-speaker="mills"] .office-bubble{right:4%}}
+#rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.raindrop {
+    position: absolute;
+    top: -120px;
+    width: 1px;
+    background: linear-gradient(
+        transparent,
+        rgba(190, 210, 230, 0.45)
+    );
+    animation: rainfall linear infinite;
+}
+
+@keyframes rainfall {
+    from {
+        transform: translate(0, -120px) rotate(12deg);
+    }
+
+    to {
+        transform: translate(-180px, 115vh) rotate(12deg);
+    }
+}
+
+
+/* הבזקי ברק בסמטה */
+#lightning-flash {
+    position: fixed;
+    inset: 0;
+    background: rgba(190, 215, 255, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#lightning-flash.flash {
+    animation: lightningFlash 0.8s ease-out;
+}
+
+@keyframes lightningFlash {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    35%  { opacity: 0.4; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #lightning-flash {
+        display: none;
+    }
+}
+
+
+/* מעבר קולנועי לתחנת המשטרה */
+#station-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    overflow: hidden;
+    background: #080808;
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+#station-transition.visible {
+    opacity: 1;
+}
+
+.station-frame {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.station-exterior {
+    background-image: url("images/station-exterior.png");
+    transform-origin: 58% 53%;
+}
+
+.station-corridor {
+    background-image: url("images/station-corridor.png");
+    transform-origin: 62% 50%;
+}
+
+
+
+.station-frame.active {
+    opacity: 1;
+   animation: cameraWalk 4.5s linear forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes cameraWalk {
+    from {
+        transform: scale(1.02);
+    }
+    to {
+        transform: scale(1.28);
+    }
+}
+
+
+/* נדנוד עדין המדמה צעדים */
+#station-transition.visible {
+    animation: walkingMotion 0.9s ease-in-out infinite;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    .station-frame.active,
+    #station-transition.visible {
+        animation: none;
+    }
+}
